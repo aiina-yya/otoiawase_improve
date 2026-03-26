@@ -16,13 +16,13 @@ class CreateContactsTable extends Migration
         Schema::create('contacts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
-            $table->string('first_name',255);
-            $table->string('last_name',255);
-            $table->tinyInteger('gender')->default(0)->comment('1:男性, 2:女性, 3:その他');
-            $table->string('email', 255);
-            $table->string('tel', 20);
-            $table->string('address', 255);
-            $table->string('building', 255)->nullable();
+            $table->string('first_name');
+            $table->string('last_name');
+            $table->tinyInteger('gender');
+            $table->string('email');
+            $table->string('tel');
+            $table->string('address');
+            $table->string('building');
             $table->text('detail');
             $table->timestamps();
         });

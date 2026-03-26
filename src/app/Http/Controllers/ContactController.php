@@ -6,6 +6,8 @@ use App\Models\Category;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 use App\Http\Requests\ContactRequest;
+use Illuminate\Support\Facades\Date;
+use Symfony\Componet\HttpFoundation\StreamdResponse;
 
 class ContactController extends Controller
 {
@@ -13,37 +15,39 @@ class ContactController extends Controller
     {
         $categories = Category::all();
 
-        return view('contact.index', compact('categories'));
+        return view('contact', compact('categories'));
     }
 
     public function confirm(ContactRequest $request)
     {
-        $contact = $request->all();
+        $contacts = $request->all();
 
         $category = Category::find($request->category_id);
 
-        $contact['name'] = $request->last_name . ' ' . $request->first_name;
-
-        $contact['tel'] = $request->tel1 . '-' .$request->tel2 . '-' . $request->tel3;
-
-        return view('contact.confirm', compact('contact','category'));
+        return view('confirm', compact('contacts','category'));
     }
 
     public function store(ContactRequest $request)
     {
-        $contact = $request->only([
+        if ($request->has('back')) {
+            return redirect('/')->without();
+        }
+        $request['tel1'] = $request->tel_1 . $request->tel_2 . $request->tel_3;
+        Contact::create(
+            $request->only([
             'last_name',
             'first_name',
             'gender',
             'email',
             'tel1',
-            'tel2',
-            'tel3',
             'address',
             'building',
             'category_id',
             'detail'
-        ]);
+            ])
+        );
+
+        return view('thanks');
 
             $contact['name'] = implode(' ',[
                 $request->last_name,
@@ -61,6 +65,87 @@ class ContactController extends Controller
         return view('contact.thanks');
 
     }
+
+    public function search(Request $request)
+    {
+        if($repuest->has('reset')) {
+            return redirect('/admin')->withInput();
+        }
+        $query = Contact::query();
+
+        $query = $this->getSearchQuery($request, $query);
+
+        $contacts = $query->pagenate(7);
+        $csvData = $query->get();
+        $categories = Category::all();
+        return view('admin', compact('contacts','categories', 'csvData'));
+    }
+
+    public function destroy(Request $request)
+    {
+        Contact::find($request->id)->delete();
+        return redirect('/admin');
+    }
+
+    public function export(Request $request)
+    {
+        $query = Contact::query();
+
+        $query = $this->getSearchQuery($request, $query);
+
+        $csvData = $query->get()->toaArray();
+
+        $csvHeader = [
+            'id', 'category_id', 'first_name', 'last_name', 'gender', 'email', 'tel', 'address', 'bulding', 'detail', 'created_at', 'updated_at'
+        ];
+
+        $responce = new StreamedResponse(function () use ($csvHeader, $csvData) {
+            $createCsvFile = fopen('php://output', 'W');
+
+            md_convert_variables('SJIS-win', 'UTF-8', $csvHeader);
+
+            fputcsv($createCsvFile, $csvHeader);
+
+            foreach ($csvData as $csv) {
+                $csv['created_at'] = Data::make($csv['created_at'])->setTimezone('Asia/Tokyo')->format('Y/m/d H:i:s');
+                $csv['updated_at'] = Data::make($csv['updated_at'])->setTimezone('Asia/Tokyo')->format('Y/m/d H:i:s');
+                fputcsv($createCsvFile, $csv);
+            }
+
+            fclose($createCsvFile);
+        }, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="contacts.csv"',
+        ]);
+
+        return $response;
+
+    }
+
+    private function getSearchQuery($request, $query)
+    {
+        if(!empty($request->keyword)) {
+            $query->where(function ($q) use ($request) {
+                $q->where('first_name', 'like', '%' .$request->keyword . '%')
+                ->orWhere('last_name', 'like', '%' . $request->keyword . '%')
+                ->orWhere('email', 'like', '%' . $request->keyword . '%');
+            });
+        }
+
+        if (!empty($request->gender)) {
+            $query->where('gender', '=', $request->gender);
+        }
+
+        if(!empty($request->category_id)) {
+            $query->where('category_id', '=' , $request->category_id);
+        }
+
+        if(!empty($request->data)) {
+            $query->whereData('created_at', '=' , $request->data);
+        }
+
+        return $query;
+    }
+
+
 }
-
-

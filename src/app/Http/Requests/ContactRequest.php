@@ -25,22 +25,22 @@ class ContactRequest extends FormRequest
     {
         return[
 
-        'last_name' => ['required','string','max:8'],
-        'first_name' => ['required', 'string','max:8'],
+        'last_name' => 'required',
+        'first_name' => 'required', 
 
-        'gender' => ['required'],
+        'gender' => 'required',
 
-        'email' => ['required','email'],
+        'email' => 'required'|'email',
 
-        'tel1' => ['required','numeric','digits_between:1,5'],
+        'tel1' => 'required','numeric','digits_between:1,5',
         'tel2' => ['required','numeric','digits_between:1,5'],
         'tel3' => ['required','numeric','digits_between:1,5'],
 
-        'address' => ['required'],
+        'address' => 'required',
 
-        'category_id' => ['required'],
+        'category_id' => 'required',
 
-        'detail' => ['required','max:120'],
+        'detail' => 'required'|'max:120',
         ];
     }
 
@@ -48,8 +48,8 @@ class ContactRequest extends FormRequest
     {
         return [
 
-        'last_name.required' => '性を入力してください',
-        'first_name.required' => '名を入力してください',
+        'first_name.required' => '姓を入力してください',
+        'last_name.required' => '名を入力してください',
 
         'gender.required' => '性別を選択してください',
 
