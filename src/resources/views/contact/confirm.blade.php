@@ -5,92 +5,72 @@
 @endsection
 
 @section('content')
-<div class="confirm__content">
-    <div class="confirm__heading">
-        <h2>Confirm</h2>
-    </div>
-    <form class="form" action="/contacts" method="post">
+<div class="confirm__form">
+    <h2 class="confirm-form__heading contant__heading">Confirm</h2>
+    <div class="confirm-form__inner">
+    <form action="/thanks" method="post">
         @csrf
-        <div class="confirm-table">
-            <table class="confirm-table__inner">
-                <tr class="confirm-table__row">
-                    <th class="confirm-table__header">お名前</th>
-                    <td class="confirm-table__text">
-
-                    {{ $contact['last_name'] }} {{ $contact['first_name']}}
-
-                        <input type="hidden" name="last_name" value="{{ $contact['last_name'] }}">
-                        <input type="hidden" name="first_name" value="{{ $contact['first_name'] }}">
-                    </td>
+        <table class="confirm-form__table">
+                <tr class="confirm-form__row">
+                    <th class="confirm-table__label">お名前</th>
+                    <td class="confirm-table__data">
+                    {{ $contacts['first_name'] }}$nbsp;{{ $contacts['last_name']}}</td>
+                    <input type="hidden" name="first_name" value="{{ $contacts['first_name'] }}">
+                    <input type="hidden" name="first_name" value="{{ $contacts['first_name'] }}">
                 </tr>
                 <tr class="confirm-table__row">
-                    <th class="confirm-table__header">性別</th>
-                    <td class="confirm-table__text">
-
-                        @if($contact['gender'] == 1)男性
-                        @elseif($contact['gender'] == 2)女性
+                    <th class="confirm-table__label">性別</th>
+                    <td class="confirm-table__data">
+                        @if($contacts['gender'] == 1)男性
+                        @elseif($contacts['gender'] == 2)女性
                         @else その他
-                        @endif
-
-                        <input type="hidden" name="gender" value="{{ $contact['gender'] }}">
-                    </td>
+                        @endif</td>
+                    <input type="hidden" name="gender" value="{{ $contacts['gender'] }}">
                 </tr>
                 <tr class="confirm-table__row">
-                    <th class="confirm-table__header">メールアドレス</th>
-                    <td class="confirm-table__text">
-
-                    {{ $contact['email'] }}
-
-                    <input type="hidden" name="email" value="{{ $contact['email'] }}">
-                <tr class="confirm-table__row">
-                    <th class="confirm-table__header">電話番号</th>
-                    <td class="confirm-table__text">
-
-                    {{ $contact['tel1'] }}-{{ $contact['tel2'] }}-{{ $contact['tel3']}}
-
-                        <input type="hidden" name="tel1" value="{{ $contact['tel1'] }}">
-                        <input type="hidden" name="tel2" value="{{ $contact['tel2'] }}">
-                        <input type="hidden" name="tel3" value="{{ $contact['tel3'] }}">
-                    </td>
+                    <th class="confirm-table__label">メールアドレス</th>
+                    <td class="confirm-table__data">
+                    {{ $contacts['email'] }}</td>
+                    <input type="hidden" name="email" value="{{ $contacts['email'] }}">
                 </tr>
                 <tr class="confirm-table__row">
-                    <th class="confirm-table__header">住所</th>
-                    <td class="confirm-table__text">
-                        {{ $contact['address'] }}
-
-                        <input type="hidden" name="address" value="{{ $contact['address'] }}">
-                    </td>
+                    <th class="confirm-table__label">電話番号</th>
+                    <td class="confirm-table__data">
+                    {{ $contacts['tel_1'] }}{{ $contacts['tel_2'] }}{{ $contacts['tel_3']}}</td>
+                    <input type="hidden" name="tel_1" value="{{ $contacts['tel_1'] }}">
+                    <input type="hidden" name="tel_2" value="{{ $contacts['tel_2'] }}">
+                    <input type="hidden" name="tel_3" value="{{ $contacts['tel_3'] }}">
                 </tr>
                 <tr class="confirm-table__row">
-                    <th class="confirm-table__header">建物名</th>
-                    <td class="confirm-table__text">
-
-                        {{ $contact['building'] }}
-
-                        <input type="hidden" name="building" value="{{$contact['building'] }}">
-                    </td>
+                    <th class="confirm-table__label">住所</th>
+                    <td class="confirm-table__data">
+                    {{ $contacts['address'] }}</td>
+                    <input type="hidden" name="address" value="{{ $contacts['address'] }}">
                 </tr>
                 <tr class="confirm-table__row">
-                    <th class="confirm-table__header">お問い合わせの種類</th>
-                    <td class="confirm-table__text">
-
-                        {{ $category->name }}
-
-                        <input type="hidden" name="category_id" value="{{$contact['category_id'] }}">
-                    </td>
+                    <th class="confirm-table__label">建物名</th>
+                    <td class="confirm-table__data">
+                    {{ $contacts['building'] }}</td>
+                    <input type="hidden" name="building" value="{{$contacts['building'] }}">
                 </tr>
                 <tr class="confirm-table__row">
-                    <th class="confirm-table__header">お問い合わせ内容</th>
-                    <td class="confirm-table__text">
-                        {{ $contact['detail'] }}
-                        
-                        <input type="hidden" name="detail" value="{{$contact['detail'] }}">
-                    </td>
+                    <th class="confirm-table__label">お問い合わせの種類</th>
+                    <td class="confirm-table__data">
+                    {{ $category->content }}</td>
+                    <input type="hidden" name="category_id" value="{{$contacts['category_id'] }}">
+                </tr>
+                <tr class="confirm-table__row">
+                    <th class="confirm-table__label">お問い合わせ内容</th>
+                    <td class="confirm-table__data">
+                    {{ $contacts['detail'] }}</td>
+                    <input type="hidden" name="detail" value="{{$contacts['detail'] }}">
                 </tr>
             </table>
-            <button class="form__button-submit" type="submit">送信</button>
-            <button class="form__button-back" type="button" onclick="history.back()">修正</button>
-        </div>
+            <div class="confirm-form__btn-inner"></div>
+            <input class="confirm-form__send-btn btn" type="submit" value="送信" name="send">
+            <input class="confirm-form__send-btn btn" type="submit" value="送信" name="send">
+        </table>
+    </div>
     </form>
 </div>
 @endsection

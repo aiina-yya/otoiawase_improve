@@ -1,24 +1,19 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fashionably Late</title>
-    <link rel="stylesheet" href="{{ asset('css/sanitize.css') }}" />
-    <link rel="stylesheet" href="{{ asset('css/contact/thanks.css') }}" />
-</head>
+@extends('layouts.app')
 
-<body>
-    <main>
-        <div class="thanks__content">
-            <div class="thanks__heading">
-                <h2>お問い合わせありがとうございました</h2>
-            </div>
-            <div class="thanks__button">
-                <a class="thanks__button-link" href="/">HOME</a>
-            </div>
-        </div>
-    </main>
-</body>
-</html>
+@section('css')
+<link rel="stylesheet" href="{{ asset('css/thanks.css')}}">
+@endsection
+
+@section
+<div class="thanks__page">
+    <div class="thanks-page__inner">
+        <p class="thanks-page__messsage">お問い合わせありがとうございました</p>
+        <form class="thanks-page__form" action="/" method="get">
+            <button class="thanks-page__btn btn">HOME</button>
+        </form>
+    </div>
+</div>
+<div class="thanks-page-bd__inner">
+    <span class="thanks-page-bg__text">Thank you</span>
+</div>
+@endsection

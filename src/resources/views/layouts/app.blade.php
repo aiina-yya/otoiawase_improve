@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -11,18 +12,17 @@
 </head>
 
 <body>
-    <header class="header">
-        <div class="header__inner">
-            <a class="header__logo" href="/">
+    <div class="app">
+        <header class="header">
+            <h1 class="header__heading">
                 Fashionably Late
-            </a>
-            @yield('nav')
+            </h1>
+            @yield('link')
+        </header>
+        <div class="content">
+            @yield('content')
         </div>
-    </header>
-
-    <main>
-        @yield('content')
-    </main>
+    </div>
 </body>
 
 </html>
